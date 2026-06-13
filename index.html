@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Akshat | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+      body {
+        font-family: "Space Grotesk", sans-serif;
+        background: #0b0b10;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .nav-target {
+        scroll-margin-top: 110px;
+      }
+
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .bg-grain {
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.045) 1px,
+          transparent 0
+        );
+        background-size: 12px 12px;
+      }
+
+      .hero-panel {
+        background:
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 1px
+          ),
+          radial-gradient(
+            circle at 10% 0%,
+            rgba(196, 168, 130, 0.1),
+            transparent 42%
+          ),
+          #08090d;
+        background-size:
+          120px 100%,
+          auto,
+          auto;
+      }
+
+      .hero-photo {
+        filter: grayscale(100%) contrast(145%) brightness(85%);
+      }
+
+      .hero-name {
+        font-size: clamp(3.6rem, 8vw, 6.2rem);
+        line-height: 0.92;
+      }
+
+      .hero-role {
+        font-size: clamp(2rem, 4.3vw, 3.2rem);
+        line-height: 1;
+      }
+
+      .hero-tagline {
+        font-size: clamp(1.18rem, 2.2vw, 2rem);
+      }
+
+      .hero-availability {
+        font-size: clamp(1.2rem, 2.2vw, 2rem);
+      }
+
+      .hero-pill {
+        font-size: clamp(0.86rem, 1.25vw, 1.15rem);
+      }
+
+      .stack-shell {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+          #07090d;
+      }
+
+      .stack-marquee {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stack-marquee::before,
+      .stack-marquee::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        z-index: 2;
+        width: 52px;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .stack-marquee::before {
+        left: 0;
+        background: linear-gradient(to right, #07090d, transparent);
+      }
+
+      .stack-marquee::after {
+        right: 0;
+        background: linear-gradient(to left, #07090d, transparent);
+      }
+
+      .stack-track {
+        display: flex;
+        width: max-content;
+        column-gap: 14px !important;
+        animation: stack-scroll 24s linear infinite;
+      }
+
+      .stack-track article {
+        width: 118px !important;
+        height: 90px !important;
+        border-radius: 13px !important;
+      }
+
+      .stack-track article img {
+        width: 32px;
+        height: 32px;
+      }
+
+      .stack-track article p {
+        margin-top: 7px;
+        font-size: 10.5px !important;
+      }
+
+      .stack-marquee:hover .stack-track {
+        animation-play-state: paused;
+      }
+
+      @keyframes stack-scroll {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .stack-track {
+          animation: none;
+        }
+      }
+
+      .top-nav {
+        backdrop-filter: blur(8px);
+        background: rgba(8, 9, 13, 0.72);
+      }
+
+      .devlog-shell {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+          #07090d;
+      }
+
+      .devlog-card {
+        background: #05070b;
+      }
+
+      .devlog-dot {
+        box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+      }
+
+      .heatmap-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .heatmap-cell {
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        border: 1px solid rgba(63, 63, 70, 0.72);
+        background: #111318;
+      }
+
+      .heat-0 {
+        background: #111318;
+      }
+
+      .heat-1 {
+        background: #4d3821;
+      }
+
+      .heat-2 {
+        background: #7a5a35;
+      }
+
+      .heat-3 {
+        background: #ac7f4b;
+      }
+
+      .heat-4 {
+        background: #e3c79f;
+      }
+
+      .contact-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: rgba(4, 6, 10, 0.78);
+        backdrop-filter: blur(4px);
+      }
+
+      .contact-overlay.is-open {
+        display: flex;
+      }
+
+      .contact-panel {
+        width: min(560px, 100%);
+        max-height: calc(100vh - 36px);
+        overflow-y: auto;
+        border: 1px solid #2f3238;
+        border-radius: 24px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), #090b10);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.48);
+      }
+
+      .lock-scroll {
+        overflow: hidden;
+      }
+
+      @media (max-width: 640px) {
+        .nav-target {
+          scroll-margin-top: 86px;
+        }
+
+        .heatmap-cell {
+          width: 11px;
+          height: 11px;
+          border-radius: 3px;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-grain text-zinc-200">
+    <header class="top-nav fixed inset-x-0 top-0 z-50 border-b border-zinc-800">
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-5"
+      >
+        <a href="#top" class="flex items-center gap-3">
+          <img
+            src="https://avatars.githubusercontent.com/u/198110487?v=4"
+            alt="Akshat"
+            class="h-9 w-9 rounded-md border border-zinc-700 object-cover"
+          />
+          <span
+            class="mono text-xs font-semibold tracking-[0.28em] text-zinc-200"
+            >AKSHAT KUMAR TIWARI
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-8 md:flex">
+          <a
+            href="#projects"
+            class="text-2xl text-zinc-400 transition hover:text-zinc-100"
+            >projects</a
+          >
+          <a
+            href="#skills"
+            class="text-2xl text-zinc-400 transition hover:text-zinc-100"
+            >skills</a
+          >
+          <a
+            href="#stats"
+            class="text-2xl text-zinc-400 transition hover:text-zinc-100"
+            >stats</a
+          >
+          <a
+            href="#writing"
+            class="text-2xl text-zinc-400 transition hover:text-zinc-100"
+            >writing</a
+          >
+          <a
+            href="mailto:akshatt877@gmail.com"
+            class="mono rounded-full border border-amber-300/35 bg-amber-300/10 px-4 py-2 text-xs text-amber-200 transition hover:bg-amber-300/20"
+            >contact</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="mx-auto max-w-6xl px-4 pb-8 pt-24 md:pb-12 md:pt-28">
+      <section
+        class="hero-panel rounded-3xl border border-zinc-800 p-6 md:p-10"
+      >
+        <div class="grid gap-8 lg:grid-cols-[1fr_252px] lg:gap-12">
+          <div>
+            <p
+              class="mono mb-6 text-[12px] uppercase tracking-[0.24em] text-amber-300"
+            >
+              Portfolio / 2026
+            </p>
+            <h1 class="hero-name font-bold tracking-tight text-zinc-100">
+              Akshat Kumar Tiwari
+            </h1>
+            <p class="hero-role mt-6 text-zinc-300">Full-stack developer.</p>
+            <p class="mono mt-6 text-2xl leading-none text-zinc-500">
+              &middot;
+            </p>
+            <p class="hero-tagline mono mt-2 text-zinc-500">
+              i obsess over details most people skip.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <span
+                class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.85)]"
+              ></span>
+              <span class="hero-availability text-zinc-300"
+                >Available for opportunities</span
+              >
+              <span
+                class="hero-pill mono rounded-full border border-zinc-700 px-4 py-1.5 text-zinc-300"
+                >Remote</span
+              >
+              <span
+                class="hero-pill mono rounded-full border border-zinc-700 px-4 py-1.5 text-zinc-300"
+                >Internship</span
+              >
+            </div>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                class="hero-pill mono rounded-full border border-zinc-700 px-5 py-2 text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100"
+                href="https://github.com/akshatt877"
+                target="_blank"
+                rel="noreferrer"
+                >github &#8599;</a
+              >
+              <a
+                class="hero-pill mono rounded-full border border-zinc-700 px-5 py-2 text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100"
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                >linkedin &#8599;</a
+              >
+              <a
+                class="hero-pill mono rounded-full border border-zinc-700 px-5 py-2 text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100"
+                href="https://x.com"
+                target="_blank"
+                rel="noreferrer"
+                >x &#8599;</a
+              >
+              <a
+                class="hero-pill mono rounded-full border border-zinc-700 px-5 py-2 text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100"
+                href="https://medium.com"
+                target="_blank"
+                rel="noreferrer"
+                >medium &#8599;</a
+              >
+              <a
+                class="hero-pill mono rounded-full border border-zinc-700 px-5 py-2 text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100"
+                href="mailto:akshatt877@gmail.com"
+                rel="noreferrer"
+                >email &#8599;</a
+              >
+            </div>
+          </div>
+          <div class="mx-auto w-full max-w-[252px] lg:mx-0">
+            <div
+              class="overflow-hidden rounded-3xl border border-zinc-700 bg-zinc-950"
+            >
+              <img
+                class="hero-photo h-[322px] w-full object-cover"
+                src="https://avatars.githubusercontent.com/u/198110487?v=4"
+                alt="Akshat profile"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="skills"
+        class="nav-target stack-shell mt-8 rounded-3xl border border-zinc-800 p-6 md:p-8"
+      >
+        <h2
+          class="mono mb-5 text-[12px] uppercase tracking-[0.24em] text-amber-300"
+        >
+          Tech Stack
+        </h2>
+        <div class="stack-marquee">
+          <div class="stack-track gap-4 pr-4">
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/javascript/F7DF1E"
+                alt="JavaScript"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">JavaScript</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/typescript/3178C6"
+                alt="TypeScript"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">TypeScript</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/react/61DAFB"
+                alt="React"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">React</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/nextdotjs/FFFFFF"
+                alt="Next.js"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">Next.js</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/tailwindcss/06B6D4"
+                alt="Tailwind"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">Tailwind</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/nodedotjs/339933"
+                alt="Node.js"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">Node.js</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/express/FFFFFF"
+                alt="Express"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">Express</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/mongodb/47A248"
+                alt="MongoDB"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">MongoDB</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/postgresql/4169E1"
+                alt="PostgreSQL"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">PostgreSQL</p>
+            </article>
+
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/javascript/F7DF1E"
+                alt="JavaScript"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">JavaScript</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/typescript/3178C6"
+                alt="TypeScript"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">TypeScript</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/react/61DAFB"
+                alt="React"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">React</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/nextdotjs/FFFFFF"
+                alt="Next.js"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">Next.js</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/tailwindcss/06B6D4"
+                alt="Tailwind"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">Tailwind</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/nodedotjs/339933"
+                alt="Node.js"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">Node.js</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/express/FFFFFF"
+                alt="Express"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">Express</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/mongodb/47A248"
+                alt="MongoDB"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">MongoDB</p>
+            </article>
+            <article
+              class="flex h-[92px] w-[132px] shrink-0 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-black/70"
+            >
+              <img
+                class="h-10 w-10"
+                src="https://cdn.simpleicons.org/postgresql/4169E1"
+                alt="PostgreSQL"
+              />
+              <p class="mono mt-2 text-[12px] text-zinc-500">PostgreSQL</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="projects"
+        class="nav-target mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 md:p-8"
+      >
+        <div class="mb-6 flex items-center justify-between">
+          <h2
+            class="mono text-[11px] uppercase tracking-[0.18em] text-amber-300"
+          >
+            My Projects
+          </h2>
+          <a
+            class="mono text-xs text-amber-200 transition hover:opacity-80"
+            href="https://github.com/akshatt877"
+            target="_blank"
+            rel="noreferrer"
+            >view more &#8599;</a
+          >
+        </div>
+        <div id="projects-grid" class="grid gap-4 md:grid-cols-2"></div>
+      </section>
+
+      <section id="skills-detail" class="mt-8 space-y-5">
+        <div
+          class="rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 md:p-10"
+        >
+          <h2
+            class="mono mb-8 text-[12px] uppercase tracking-[0.24em] text-amber-300"
+          >
+            Skills
+          </h2>
+
+          <div class="space-y-7">
+            <div class="grid gap-3 md:grid-cols-[170px_1fr] md:items-center">
+              <p
+                class="mono text-[12px] uppercase tracking-[0.2em] text-zinc-500"
+              >
+                Languages
+              </p>
+              <p class="text-3xl text-zinc-200">
+                JavaScript (ES6+) · TypeScript · SQL
+              </p>
+            </div>
+            <div class="grid gap-3 md:grid-cols-[170px_1fr] md:items-center">
+              <p
+                class="mono text-[12px] uppercase tracking-[0.2em] text-zinc-500"
+              >
+                Frontend
+              </p>
+              <p class="text-3xl text-zinc-200">
+                React.js · Next.js · Tailwind CSS · HTML5 Canvas API
+              </p>
+            </div>
+            <div class="grid gap-3 md:grid-cols-[170px_1fr] md:items-center">
+              <p
+                class="mono text-[12px] uppercase tracking-[0.2em] text-zinc-500"
+              >
+                Backend
+              </p>
+              <p class="text-3xl text-zinc-200">
+                Node.js · Express.js · RESTful APIs
+              </p>
+            </div>
+            <div class="grid gap-3 md:grid-cols-[170px_1fr] md:items-center">
+              <p
+                class="mono text-[12px] uppercase tracking-[0.2em] text-zinc-500"
+              >
+                Databases
+              </p>
+              <p class="text-3xl text-zinc-200">
+                PostgreSQL · MongoDB · Supabase
+              </p>
+            </div>
+            <div class="grid gap-3 md:grid-cols-[170px_1fr] md:items-center">
+              <p
+                class="mono text-[12px] uppercase tracking-[0.2em] text-zinc-500"
+              >
+                Tools
+              </p>
+              <p class="text-3xl text-zinc-200">
+                Git · CI/CD · Vercel · Postman
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-9 border-t border-zinc-800 pt-7">
+            <p
+              class="mono text-[12px] uppercase tracking-[0.22em] text-zinc-500"
+            >
+              Currently Obsessing Over
+              <span class="mx-4 text-zinc-700">·</span>
+              <span class="text-amber-300">-&gt;</span>
+              <span class="ml-2 text-zinc-200"
+                >Web Development | Devops | DSA
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 md:p-10"
+        >
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <div class="w-fit text-center">
+              <p
+                class="mono mb-2 text-[11px] uppercase tracking-[0.2em] text-zinc-400"
+              >
+                Ralph Waldo Emerson
+              </p>
+              <div
+                class="h-24 w-24 overflow-hidden rounded-xl border border-zinc-700 bg-zinc-950"
+              >
+                <img
+                  src="./assets/quote.jpg"
+                  alt="Ralph Waldo Emerson"
+                  class="h-full w-full object-cover object-top grayscale"
+                />
+              </div>
+            </div>
+
+            <div>
+              <p
+                class="mono text-[12px] uppercase tracking-[0.24em] text-amber-300"
+              ></p>
+              <blockquote class="mt-3 text-4xl italic text-zinc-100">
+                "What lies behind us and what lies before us are tiny matters
+                compared to what lies within us"
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="stats"
+        class="nav-target devlog-shell mt-8 rounded-3xl border border-zinc-800 p-6 md:p-8"
+      >
+        <div class="flex items-center gap-4">
+          <h2
+            class="mono text-[12px] uppercase tracking-[0.28em] text-amber-300"
+          >
+            DEV.LOG
+          </h2>
+          <div class="h-px flex-1 bg-zinc-800"></div>
+        </div>
+        <p class="mono mt-3 text-[13px] text-zinc-500">
+          live since page load &middot; no cookies &middot; no tracking &middot;
+          pure chaos
+        </p>
+
+        <div class="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <article class="devlog-card rounded-2xl border border-zinc-800 p-5">
+            <p
+              class="mono text-[34px] font-semibold leading-none text-zinc-100"
+            >
+              <span id="devlog-time-wasted">0m 0s</span
+              ><span
+                class="ml-2 inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 devlog-dot align-middle"
+              ></span>
+            </p>
+            <p class="mt-3 text-xl text-zinc-200">time wasted here</p>
+            <p class="mono mt-1 text-[14px] text-zinc-500">
+              could've shipped a feature
+            </p>
+          </article>
+          <article class="devlog-card rounded-2xl border border-zinc-800 p-5">
+            <p
+              class="mono text-[34px] font-semibold leading-none text-zinc-100"
+            >
+              <span id="devlog-click-count">0</span
+              ><span
+                class="ml-2 inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 devlog-dot align-middle"
+              ></span>
+            </p>
+            <p class="mt-3 text-xl text-zinc-200">times you've clicked</p>
+            <p class="mono mt-1 text-[14px] text-zinc-500">
+              still looking for bugs?
+            </p>
+          </article>
+          <article class="devlog-card rounded-2xl border border-zinc-800 p-5">
+            <p
+              class="mono text-[34px] font-semibold leading-none text-zinc-100"
+            >
+              <span id="devlog-scroll-distance">0.0m</span
+              ><span
+                class="ml-2 inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 devlog-dot align-middle"
+              ></span>
+            </p>
+            <p class="mt-3 text-xl text-zinc-200">scrolled so far</p>
+            <p class="mono mt-1 text-[14px] text-zinc-500">
+              your thumb needs a raise
+            </p>
+          </article>
+          <article class="devlog-card rounded-2xl border border-zinc-800 p-5">
+            <p
+              class="mono text-[34px] font-semibold leading-none text-zinc-100"
+            >
+              <span id="devlog-vibe-title">night owl mode</span
+              ><span
+                class="ml-2 inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 devlog-dot align-middle"
+              ></span>
+            </p>
+            <p id="devlog-vibe-label" class="mt-3 text-xl text-zinc-200">
+              current vibe
+            </p>
+            <p
+              id="devlog-vibe-note"
+              class="mono mt-1 text-[14px] text-zinc-500"
+            >
+              peak productivity
+            </p>
+          </article>
+          <article class="devlog-card rounded-2xl border border-zinc-800 p-5">
+            <p
+              class="mono text-[34px] font-semibold leading-none text-zinc-100"
+            >
+              <span id="devlog-chai-count">0</span>
+            </p>
+            <p class="mt-3 text-xl text-zinc-200">chai consumed</p>
+            <p class="mono mt-1 text-[14px] text-zinc-500">
+              doctor is not aware
+            </p>
+          </article>
+          <article class="devlog-card rounded-2xl border border-zinc-800 p-5">
+            <p
+              class="mono text-[34px] font-semibold leading-none text-zinc-100"
+            >
+              <span id="devlog-dsa-count">0</span>
+            </p>
+            <p class="mt-3 text-xl text-zinc-200">dsa problems</p>
+            <p class="mono mt-1 text-[14px] text-zinc-500">
+              ctrl+c, ctrl+v included
+            </p>
+          </article>
+          <article class="devlog-card rounded-2xl border border-zinc-800 p-5">
+            <p
+              class="mono text-[34px] font-semibold leading-none text-zinc-100"
+            >
+              <span id="devlog-commit-count">0</span>
+            </p>
+            <p class="mt-3 text-xl text-zinc-200">git commits</p>
+            <p class="mono mt-1 text-[14px] text-zinc-500">
+              42% say "fix stuff"
+            </p>
+          </article>
+        </div>
+
+        <div
+          class="mt-5 rounded-2xl border border-zinc-800 bg-black/70 p-5 md:p-6"
+        >
+          <p
+            id="devlog-total-contributions"
+            class="mb-4 text-3xl text-zinc-100"
+          >
+            -- contributions in 2026
+          </p>
+          <div
+            id="devlog-months"
+            class="mb-4 grid grid-cols-12 gap-2 text-center text-xl text-zinc-200"
+          ></div>
+          <div class="overflow-x-auto pb-2">
+            <div id="devlog-heatmap" class="heatmap-grid min-w-[830px]"></div>
+          </div>
+          <div
+            class="mono mt-4 flex items-center justify-center gap-2 text-[12px] text-zinc-500"
+          >
+            <span>less</span>
+            <span class="heatmap-cell heat-0"></span>
+            <span class="heatmap-cell heat-1"></span>
+            <span class="heatmap-cell heat-2"></span>
+            <span class="heatmap-cell heat-3"></span>
+            <span class="heatmap-cell heat-4"></span>
+            <span>more</span>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="mt-8 rounded-3xl border border-zinc-800 bg-zinc-900/55 p-6 md:p-12"
+      >
+        <div
+          class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
+        >
+          <h3 class="text-5xl leading-tight text-zinc-100 md:text-6xl">
+            liked what you saw?
+            <span class="text-zinc-500">let's build something.</span>
+          </h3>
+          <button
+            type="button"
+            id="open-contact-modal"
+            class="mono inline-flex w-fit items-center justify-center rounded-full border border-amber-300/35 bg-amber-300/10 px-8 py-4 text-base text-amber-200 transition hover:bg-amber-300/20"
+          >
+            get in touch &#8599;
+          </button>
+        </div>
+      </section>
+
+      <footer
+        id="writing"
+        class="nav-target mt-8 border-t border-zinc-800 px-1 py-6"
+      >
+        <div
+          class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+        >
+          <p class="mono text-xs text-zinc-500">akshat · 2026</p>
+          <div class="flex flex-wrap gap-6">
+            <a
+              class="mono text-[11px] text-zinc-500 hover:text-zinc-300"
+              href="https://github.com/akshatt877"
+              target="_blank"
+              rel="noreferrer"
+              >github</a
+            >
+            <a
+              class="mono text-[11px] text-zinc-500 hover:text-zinc-300"
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              >linkedin</a
+            >
+            <a
+              class="mono text-[11px] text-zinc-500 hover:text-zinc-300"
+              href="https://x.com"
+              target="_blank"
+              rel="noreferrer"
+              >x</a
+            >
+            <a
+              class="mono text-[11px] text-zinc-500 hover:text-zinc-300"
+              href="https://medium.com"
+              target="_blank"
+              rel="noreferrer"
+              >medium</a
+            >
+            <a
+              class="mono text-[11px] text-zinc-500 hover:text-zinc-300"
+              href="mailto:akshatt877@gmail.com"
+              rel="noreferrer"
+              >email</a
+            >
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <div id="contact-modal" class="contact-overlay" aria-hidden="true">
+      <div
+        class="contact-panel p-6 md:p-10"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3
+              id="contact-modal-title"
+              class="text-5xl font-semibold text-zinc-100 md:text-6xl"
+            >
+              Say hello.
+            </h3>
+            <p class="mt-2 text-3xl text-zinc-500">
+              pick your preferred channel
+            </p>
+          </div>
+          <button
+            id="close-contact-modal"
+            type="button"
+            class="mt-1 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-700 text-2xl text-zinc-500 transition hover:text-zinc-300"
+            aria-label="Close contact dialog"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div
+          class="mono mt-6 rounded-2xl border border-amber-300/20 bg-amber-300/5 p-4 text-[18px] leading-relaxed text-amber-200"
+        >
+          ✦ open to internships, freelance work, and collaborations
+        </div>
+
+        <div class="mt-7 space-y-4">
+          <a
+            href="https://www.linkedin.com"
+            target="_blank"
+            rel="noreferrer"
+            class="block rounded-2xl border border-zinc-700 bg-black/70 p-5 transition hover:border-zinc-500"
+          >
+            <p
+              class="mono text-[12px] uppercase tracking-[0.2em] text-amber-200"
+            >
+              LinkedIn
+            </p>
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <p class="text-4xl font-semibold text-zinc-100">akshatt877</p>
+              <span class="mono text-2xl text-zinc-500">&#8599;</span>
+            </div>
+            <p class="mono mt-1 text-[14px] text-zinc-500">
+              best for recruiters
+            </p>
+          </a>
+
+          <a
+            href="https://x.com"
+            target="_blank"
+            rel="noreferrer"
+            class="block rounded-2xl border border-zinc-700 bg-black/70 p-5 transition hover:border-zinc-500"
+          >
+            <p
+              class="mono text-[12px] uppercase tracking-[0.2em] text-amber-200"
+            >
+              X / Twitter
+            </p>
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <p class="text-4xl font-semibold text-zinc-100">@akshatt877</p>
+              <span class="mono text-2xl text-zinc-500">&#8599;</span>
+            </div>
+            <p class="mono mt-1 text-[14px] text-zinc-500">
+              dm me here anytime
+            </p>
+          </a>
+
+          <a
+            href="mailto:akshatt877@gmail.com"
+            class="block rounded-2xl border border-zinc-700 bg-black/70 p-5 transition hover:border-zinc-500"
+          >
+            <p
+              class="mono text-[12px] uppercase tracking-[0.2em] text-amber-200"
+            >
+              Email
+            </p>
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <p class="text-4xl font-semibold text-zinc-100">
+                akshatt877@gmail.com
+              </p>
+              <span class="mono text-2xl text-zinc-500">&#8599;</span>
+            </div>
+            <p class="mono mt-1 text-[14px] text-zinc-500">
+              best for serious stuff
+            </p>
+          </a>
+        </div>
+
+        <button
+          id="copy-contact-email"
+          type="button"
+          class="mono mt-4 w-full rounded-2xl border border-zinc-700 bg-black/70 px-4 py-4 text-[20px] text-zinc-300 transition hover:border-zinc-500 hover:text-zinc-100"
+        >
+          copy email address
+        </button>
+
+        <p class="mono mt-5 text-center text-[12px] text-zinc-500">
+          esc to close
+        </p>
+      </div>
+    </div>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
